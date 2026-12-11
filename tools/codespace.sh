@@ -1,12 +1,18 @@
 #!/usr/bin/env bash
 # Install what simple-ars needs in a GitHub codespace, then start it in tmux.
-# Usage: bash tools/codespace.sh [questions/your-file.yaml]   (see docs/codespaces.md)
+# Usage: bash tools/codespace.sh [questions/your-file.yaml]   (no file: newest non-sample file)   (see docs/codespaces.md)
 set -euo pipefail
 
-QFILE="${1:-questions/sample.yaml}"
+# No file given: the newest question file that is not a sample, else the English sample.
+QFILE="${1:-}"
+cd "$(dirname "$0")/.."
+if [ -z "$QFILE" ]; then
+  QFILE="$(ls -t questions/*.yaml 2>/dev/null | grep -v '/sample' | head -n 1 || true)"
+  QFILE="${QFILE:-questions/sample.yaml}"
+fi
+echo "Question file: $QFILE"
 BIN="$HOME/.local/bin"
 export PATH="$BIN:$PATH"
-cd "$(dirname "$0")/.."
 
 if [ ! -f "$QFILE" ]; then
   echo "Question file not found: $QFILE" >&2
