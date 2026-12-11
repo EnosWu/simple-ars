@@ -1,0 +1,32 @@
+# Demo question file made for a phone-only test run in GitHub Codespaces.
+# Keys are explained in questions/sample-quiz.zh-TW.yaml.
+
+title: "AI 工具小調查"
+subtitle: "手機遠端開 ARS 測試"
+code: "1211"
+language: zh-TW
+
+questions:
+  - id: ai-use
+    type: choice
+    title: "你最常用 AI 做什麼？"
+    options:
+      - "寫程式"
+      - "寫文件、翻譯"
+      - "查資料"
+      - "做簡報、設計"
+      - "還沒怎麼用"
+
+  - id: ai-wish
+    type: text
+    title: "你最希望 AI 幫你做的一件事？"
+
+  - id: codespace-quiz
+    type: choice
+    title: "GitHub Codespace 在什麼情況下會自己停掉？"
+    options:
+      - "有人在投票時"
+      - "一段時間沒有人在 codespace 裡打字"
+      - "講者畫面關掉時"
+    answer: 2
+    time_limit: 30
